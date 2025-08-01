@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, FC } from "react";
+import { useEffect, useRef, type FC } from "react";
 import { Renderer, Program, Mesh, Triangle, Vec3 } from "ogl";
 
 interface ComponentProps {
@@ -180,7 +180,7 @@ export const Orb: FC<ComponentProps> = ({
     if (!container) return;
 
     let rendererInstance: Renderer | null = null;
-    let glContext: WebGLRenderingContext | WebGL2RenderingContext | null = null;
+    let glContext: any = null;
     let rafId: number;
     
     try {
@@ -213,7 +213,7 @@ export const Orb: FC<ComponentProps> = ({
         },
         });
 
-        const mesh = new Mesh(glContext, { geometry, program });
+        const mesh = new Mesh(glContext as any, { geometry, program });
 
         const resize = () => {
             if (!container || !rendererInstance || !glContext) return;
@@ -224,8 +224,8 @@ export const Orb: FC<ComponentProps> = ({
             if (width === 0 || height === 0) return;
 
             rendererInstance.setSize(width * dpr, height * dpr);
-            glContext.canvas.style.width = width + "px";
-            glContext.canvas.style.height = height + "px";
+            (glContext.canvas as HTMLCanvasElement).style.width = width + "px";
+            (glContext.canvas as HTMLCanvasElement).style.height = height + "px";
             
             program.uniforms.iResolution.value.set(
                 glContext.canvas.width,
@@ -298,8 +298,8 @@ export const Orb: FC<ComponentProps> = ({
           if (container) {
             container.removeEventListener("mousemove", handleMouseMove);
             container.removeEventListener("mouseleave", handleMouseLeave);
-            if (glContext && glContext.canvas && glContext.canvas.parentNode === container) {
-              container.removeChild(glContext.canvas);
+            if (glContext && glContext.canvas && (glContext.canvas as HTMLCanvasElement).parentNode === container) {
+              container.removeChild(glContext.canvas as HTMLCanvasElement);
             }
           }
           if (glContext) {
