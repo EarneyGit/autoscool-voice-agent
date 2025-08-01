@@ -105,15 +105,17 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center p-8">
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
       <div className="w-full max-w-4xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-white mb-4">Autoscool Voice Agent</h1>
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2 sm:mb-4 px-4">
+            Autoscool Voice Agent
+          </h1>
         </div>
 
-        {/* Orb Container */}
-        <div className="relative w-[500px] h-[500px] mx-auto mb-8">
+        {/* Orb Container - Responsive sizing */}
+        <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[500px] lg:h-[500px] mx-auto mb-6 sm:mb-8">
           <Orb 
             hue={getOrbHue()}
             hoverIntensity={isListening ? 0.8 : 0.2}
@@ -123,29 +125,29 @@ function App() {
         </div>
 
         {/* Status */}
-        <div className="text-center mb-8">
-          <p className={`text-lg font-medium ${getStatusColor()}`}>
+        <div className="text-center mb-6 sm:mb-8 px-4">
+          <p className={`text-base sm:text-lg font-medium ${getStatusColor()}`}>
             Status: {connectionStatus.charAt(0).toUpperCase() + connectionStatus.slice(1)}
           </p>
           {isListening && (
-            <p className="text-blue-400 mt-2">🎤 Listening...</p>
+            <p className="text-blue-400 mt-2 text-sm sm:text-base">🎤 Listening...</p>
           )}
         </div>
 
         {/* Controls */}
-        <div className="flex justify-center space-x-4">
+        <div className="flex justify-center px-4">
           {!isConnected ? (
             <button
               onClick={startConversation}
               disabled={connectionStatus === 'connecting'}
-              className="px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-medium rounded-lg transition-colors"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-medium rounded-lg transition-colors text-sm sm:text-base"
             >
               {connectionStatus === 'connecting' ? 'Connecting...' : 'Start Conversation'}
             </button>
           ) : (
             <button
               onClick={stopConversation}
-              className="px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors text-sm sm:text-base"
             >
               End Conversation
             </button>
@@ -153,8 +155,8 @@ function App() {
         </div>
 
         {/* Instructions */}
-        <div className="text-center mt-8 text-gray-400">
-          <p className="text-sm">
+        <div className="text-center mt-6 sm:mt-8 text-gray-400 px-4">
+          <p className="text-xs sm:text-sm max-w-md mx-auto">
             Click "Start Conversation" to begin talking with the AI agent.
           </p>
         </div>
